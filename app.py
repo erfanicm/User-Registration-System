@@ -41,8 +41,17 @@ gender2.pack()
 
 #get data func
 def get_data():
-    pass
+    n_id = national_id.get() 
+    while len(n_id) != 10 :
+        messagebox.showerror("Formatting error","The national ID must not be less than 10 digits. Please try again.")
+        return
 
+    fname = first_name.get()
+    lname = last_name.get()
+    while fname[0].isupper() != True or lname[0].isupper() != True:
+        messagebox.showerror("Formatting error","The first letters of the first and last name must be capitalized. Please try again.")
+        return
+    
 #Butoon
 Button(app,text="Submot",font=("Arial",15),command=get_data).pack()
 
