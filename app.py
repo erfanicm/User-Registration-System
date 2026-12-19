@@ -11,6 +11,19 @@ app.title("Registration Form")
 #Labels and Inputs
 Label(app,text="Please fill out the form below with your information:").pack()
 
+#first name
+Label(app,text="First Name :").pack()
+first_name = Entry(app)
+first_name.pack()
+
+#last name
+Label(app,text="Last Name :").pack()
+last_name = Entry(app)
+last_name.pack(0)
+
+#national id
+Label(app,text="National ID :").pack()
+national_id = Entry(app)
 
 
 
