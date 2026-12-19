@@ -31,8 +31,13 @@ Label(app,text="Mobile Number :").pack()
 mobile_number = Entry(app)
 mobile_number.pack()
 
-
-
+#gender
+Label(app,text="Gender :")
+gender = IntVar(value="1")
+gender1 = Radiobutton(app,text="Male",variable=gender,value=1)
+gender2 = Radiobutton(app,text="Female",variable=gender,value=2)
+gender1.pack()
+gender2.pack()
 
 if __name__ == "__main__":
     app.mainloop()
