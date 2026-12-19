@@ -19,11 +19,17 @@ first_name.pack()
 #last name
 Label(app,text="Last Name :").pack()
 last_name = Entry(app)
-last_name.pack(0)
+last_name.pack()
 
 #national id
 Label(app,text="National ID :").pack()
 national_id = Entry(app)
+national_id.pack()
+
+#mobile number
+Label(app,text="Mobile Number :").pack()
+mobile_number = Entry(app)
+mobile_number.pack()
 
 
 
