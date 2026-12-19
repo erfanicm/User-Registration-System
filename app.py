@@ -9,51 +9,60 @@ app.resizable(width=False,height=False)
 app.title("Registration Form")
 
 #Labels and Inputs
-Label(app,text="Please fill out the form below with your information:",font=("Arial",20)).pack()
+Label(app,text="Please fill out the form below with your information:",font=("Arial",20)).pack(pady=10)
 
 #first name
-Label(app,text="First Name :",font=("Arial",15)).pack()
+Label(app,text="First Name :",font=("Arial",15)).pack(pady=10)
 first_name = Entry(app,font=("Arial",15))
-first_name.pack()
+first_name.pack(pady=10)
 
 #last name
-Label(app,text="Last Name :",font=("Arial",15)).pack()
+Label(app,text="Last Name :",font=("Arial",15)).pack(pady=10)
 last_name = Entry(app,font=("Arial",15))
-last_name.pack()
+last_name.pack(pady=10)
 
 #national id
-Label(app,text="National ID :",font=("Arial",15)).pack()
+Label(app,text="National ID :",font=("Arial",15)).pack(pady=10)
 national_id = Entry(app,font=("Arial",15))
-national_id.pack()
+national_id.pack(pady=10)
 
 #mobile number
-Label(app,text="Mobile Number :",font=("Arial",15)).pack()
+Label(app,text="Mobile Number :",font=("Arial",15)).pack(pady=10)
 mobile_number = Entry(app,font=("Arial",15))
-mobile_number.pack()
+mobile_number.pack(pady=10)
 
 #gender
-Label(app,text="Gender :",font=("Arial",15))
+Label(app,text="Gender :",font=("Arial",15)).pack(pady=10)
 gender = IntVar(value="1")
 gender1 = Radiobutton(app,text="Male",variable=gender,value=1,font=("Arial",15))
 gender2 = Radiobutton(app,text="Female",variable=gender,value=2,font=("Arial",15))
-gender1.pack()
-gender2.pack()
+gender1.pack(pady=10)
+gender2.pack(pady=10)
 
 #get data func
 def get_data():
-    n_id = national_id.get() 
+    fname = first_name.get()
+    lname = last_name.get()
+    n_id = national_id.get()
+    m_n = mobile_number.get()
+    gn = gender.get()
+    
     while len(n_id) != 10 :
         messagebox.showerror("Formatting error","The national ID must not be less than 10 digits. Please try again.")
         return
-
-    fname = first_name.get()
-    lname = last_name.get()
+    
     while fname[0].isupper() != True or lname[0].isupper() != True:
         messagebox.showerror("Formatting error","The first letters of the first and last name must be capitalized. Please try again.")
         return
-    
+
+    print(fname)
+    print(lname)
+    print(n_id)
+    print(m_n)
+    print(gn)
+
 #Butoon
-Button(app,text="Submot",font=("Arial",15),command=get_data).pack()
+Button(app,text="Submot",font=("Arial",15),command=get_data).pack(pady=10)
 
 if __name__ == "__main__":
     app.mainloop()
