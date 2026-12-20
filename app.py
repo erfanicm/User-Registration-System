@@ -79,6 +79,7 @@ def main_def():
     m_n = mobile_number.get()
     gn = gender.get()
     c_m = country_menu.get()
+    country_menu.set("")
 
     #verification of information
     while len(n_id) != 10 :
