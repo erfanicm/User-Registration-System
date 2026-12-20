@@ -13,45 +13,45 @@ app.title("Registration Form")
 entrys = []
 
 #Labels and Inputs
-Label(app,text="Please fill out the form below with your information:",font=("Arial",20)).pack(pady=10)
+Label(app,text="Please fill out the form below with your information:",font=("Arial",20)).grid(row=0,column=0,columnspan=3,pady=10)
 
 #first name
-Label(app,text="First Name :",font=("Arial",15)).pack(pady=10)
+Label(app,text="First Name :",font=("Arial",15)).grid(row=1,column=0,pady=10)
 first_name = Entry(app,font=("Arial",15))
-first_name.pack(pady=10)
+first_name.grid(row=1,column=1,pady=10)
 entrys.append(first_name)
 
 #last name
-Label(app,text="Last Name :",font=("Arial",15)).pack(pady=10)
+Label(app,text="Last Name :",font=("Arial",15)).grid(row=2,column=0,pady=10)
 last_name = Entry(app,font=("Arial",15))
-last_name.pack(pady=10)
+last_name.grid(row=2,column=1,pady=10)
 entrys.append(last_name)
 
 #national id
-Label(app,text="National ID :",font=("Arial",15)).pack(pady=10)
+Label(app,text="National ID :",font=("Arial",15)).grid(row=3,column=0,pady=10)
 national_id = Entry(app,font=("Arial",15))
-national_id.pack(pady=10)
+national_id.grid(row=3,column=1,pady=10)
 entrys.append(national_id)
 
 #email
-Label(app,text="Email :",font=("Arial",15)).pack(pady=10)
+Label(app,text="Email :",font=("Arial",15)).grid(row=4,column=0,pady=10)
 email = Entry(app,font=("Arial",15))
-email.pack(pady=10)
+email.grid(row=4,column=1,pady=10)
 entrys.append(email)
 
 #mobile number
-Label(app,text="Mobile Number :",font=("Arial",15)).pack(pady=10)
+Label(app,text="Mobile Number :",font=("Arial",15)).grid(row=5,column=0,pady=10)
 mobile_number = Entry(app,font=("Arial",15))
-mobile_number.pack(pady=10)
+mobile_number.grid(row=5,column=1,pady=10)
 entrys.append(mobile_number)
 
 #gender
-Label(app,text="Gender :",font=("Arial",15)).pack(pady=10)
+Label(app,text="Gender :",font=("Arial",15)).grid(row=6,column=0,pady=10)
 gender = IntVar(value="1")
 gender1 = Radiobutton(app,text="Male",variable=gender,value=1,font=("Arial",15))
 gender2 = Radiobutton(app,text="Female",variable=gender,value=2,font=("Arial",15))
-gender1.pack(pady=10)
-gender2.pack(pady=10)
+gender1.grid(row=6,column=1,pady=10)
+gender2.grid(row=6,column=2,pady=10)
 
 #Connecting to the database & Creating Tables and Database Settings
 connection = sqlite3.connect('users.db')
@@ -92,7 +92,7 @@ def main_def():
 
 
 #Butoon
-Button(app,text="Sumbit",font=("Arial",15),command=main_def).pack(pady=10)
+Button(app,text="Sumbit",font=("Arial",15),command=main_def).grid(row=7,column=0,columnspan=3,pady=10)
 
 
 if __name__ == "__main__":
