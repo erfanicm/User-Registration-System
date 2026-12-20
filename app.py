@@ -7,7 +7,7 @@ import country_lists
 
 #app window configs
 app = Tk()
-app.geometry("800x900")
+app.geometry("900x1000")
 app.resizable(width=False,height=False)
 app.title("Registration Form")
 
@@ -119,11 +119,35 @@ fild.grid(row=10,column=1,pady=10)
 Label(app,text="Value :",font=("Arial",15)).grid(row=11,column=0,pady=15)
 search_value = Entry(app,font=("Arial",15))
 search_value.grid(row=11,column=1)
+entrys.append(search_value)
 
-if fild.get() == "National ID":
-    cursor.execute("SELECT * FROM users WHERE national_id = ?",(search_value,))
-    result = cursor.fetchone()
-    print(result)
+def search_db():
+
+    if fild.get() == "National ID":
+        #search
+        cursor.execute("SELECT * FROM users WHERE national_id = ?",(search_value.get(),))
+        result = cursor.fetchone()
+
+        Label(app,text="Search Result :",font=("Arial",20)).grid(row=13,column=0,pady=15)
+        Label(app,text=f"Full Name : {result[1]} {result[2]}",font=("Arial",15)).grid(row=14,column=0,pady=15)
+        Label(app,text=f"National ID : {result[3]}",font=("Arial",15)).grid(row=14,column=1,pady=15)
+        Label(app,text=f"Email : {result[4]}",font=("Arial",15)).grid(row=15,column=0,pady=15)
+        Label(app,text=f"Mobile Number : {result[5]}",font=("Arial",15)).grid(row=15,column=1,pady=15)
+
+        if result[6] == 1:
+            Label(app,text=f"Gender : Male",font=("Arial",15)).grid(row=16,column=0,pady=15)
+        elif result[6] == 2:
+            Label(app,text=f"Gender : Female",font=("Arial",15)).grid(row=16,column=0,pady=15)
+
+        Label(app,text=f"Country : {result[7]}",font=("Arial",15)).grid(row=16,column=1,pady=15)
+
+    #clearing inputs
+    for x in entrys:
+        x.delete(0,END)
+
+
+#search button
+Button(app,text="Search",command=search_db,font=("Arial",15)).grid(row=12,column=1)
 
 
 
