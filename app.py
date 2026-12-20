@@ -1,7 +1,9 @@
 #Import Modules
 from tkinter import *
 from tkinter import messagebox
+from tkinter import ttk
 import sqlite3
+import country_lists
 
 #App Window Configs
 app = Tk()
@@ -27,31 +29,38 @@ last_name = Entry(app,font=("Arial",15))
 last_name.grid(row=2,column=1,pady=10)
 entrys.append(last_name)
 
+#country lists
+country_lists = country_lists.country_lists
+#country
+Label(app,text="Country :",font=("Arial",15)).grid(row=3,column=0,pady=10)
+country_menu = ttk.Combobox(app,values=country_lists,state="readonly")
+country_menu.grid(row=3,column=1,pady=10)
+
 #national id
-Label(app,text="National ID :",font=("Arial",15)).grid(row=3,column=0,pady=10)
+Label(app,text="National ID :",font=("Arial",15)).grid(row=4,column=0,pady=10)
 national_id = Entry(app,font=("Arial",15))
-national_id.grid(row=3,column=1,pady=10)
+national_id.grid(row=4,column=1,pady=10)
 entrys.append(national_id)
 
 #email
-Label(app,text="Email :",font=("Arial",15)).grid(row=4,column=0,pady=10)
+Label(app,text="Email :",font=("Arial",15)).grid(row=5,column=0,pady=10)
 email = Entry(app,font=("Arial",15))
-email.grid(row=4,column=1,pady=10)
+email.grid(row=5,column=1,pady=10)
 entrys.append(email)
 
 #mobile number
-Label(app,text="Mobile Number :",font=("Arial",15)).grid(row=5,column=0,pady=10)
+Label(app,text="Mobile Number :",font=("Arial",15)).grid(row=6,column=0,pady=10)
 mobile_number = Entry(app,font=("Arial",15))
-mobile_number.grid(row=5,column=1,pady=10)
+mobile_number.grid(row=6,column=1,pady=10)
 entrys.append(mobile_number)
 
 #gender
-Label(app,text="Gender :",font=("Arial",15)).grid(row=6,column=0,pady=10)
+Label(app,text="Gender :",font=("Arial",15)).grid(row=7,column=0,pady=10)
 gender = IntVar(value="1")
 gender1 = Radiobutton(app,text="Male",variable=gender,value=1,font=("Arial",15))
 gender2 = Radiobutton(app,text="Female",variable=gender,value=2,font=("Arial",15))
-gender1.grid(row=6,column=1,pady=10)
-gender2.grid(row=6,column=2,pady=10)
+gender1.grid(row=7,column=1,pady=10)
+gender2.grid(row=7,column=2,pady=10)
 
 #Connecting to the database & Creating Tables and Database Settings
 connection = sqlite3.connect('users.db')
@@ -92,7 +101,7 @@ def main_def():
 
 
 #Butoon
-Button(app,text="Sumbit",font=("Arial",15),command=main_def).grid(row=7,column=0,columnspan=3,pady=10)
+Button(app,text="Sumbit",font=("Arial",15),command=main_def).grid(row=8,column=0,columnspan=3,pady=10)
 
 
 if __name__ == "__main__":
