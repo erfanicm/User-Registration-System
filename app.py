@@ -9,7 +9,7 @@ import country_lists
 app = Tk()
 app.geometry("900x1000")
 app.resizable(width=False,height=False)
-app.title("Registration Form")
+app.title("User-Registration-System")
 
 #variable for inputs
 entrys = []
