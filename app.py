@@ -60,14 +60,17 @@ cursor.execute("CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCR
 connection.commit()
 
 #main func
-def get_data():
+def main_def():
+
+    #receiving input data
     fname = first_name.get()
     lname = last_name.get()
     n_id = national_id.get()
     e_m = email.get()
     m_n = mobile_number.get()
     gn = gender.get()
-    
+
+    #verification of information
     while len(n_id) != 10 :
         messagebox.showerror("Formatting error","The national ID must not be less than 10 digits. Please try again.")
         return
@@ -76,17 +79,21 @@ def get_data():
         messagebox.showerror("Formatting error","The first letters of the first and last name must be capitalized. Please try again.")
         return
 
+    #adding data to the database
     cursor.execute("INSERT INTO users (first_name, last_name, national_id, email, mobile_number, gender) VALUES (?, ?, ?, ?, ?, ?)", (fname, lname, n_id, e_m, m_n, gn))
     connection.commit()
 
+    #clearing inputs
     for x in entrys:
         x.delete(0,END)
 
+    #successful message
     messagebox.showinfo("Success","Your information has been successfully registered.")
 
 
 #Butoon
-Button(app,text="Sumbit",font=("Arial",15),command=get_data).pack(pady=10)
+Button(app,text="Sumbit",font=("Arial",15),command=main_def).pack(pady=10)
+
 
 if __name__ == "__main__":
     app.mainloop()
