@@ -65,7 +65,7 @@ gender2.grid(row=7,column=2,pady=10)
 #Connecting to the database & Creating Tables and Database Settings
 connection = sqlite3.connect('users.db')
 cursor = connection.cursor()
-cursor.execute("CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT,first_name TEXT,last_name TEXT,national_id INTEGER,email TEXT,mobile_number INTEGER,gender INTEGER)")
+cursor.execute("CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT,first_name TEXT,last_name TEXT,national_id INTEGER,email TEXT,mobile_number INTEGER,gender INTEGER,country TEXT)")
 connection.commit()
 
 #main func
@@ -78,6 +78,7 @@ def main_def():
     e_m = email.get()
     m_n = mobile_number.get()
     gn = gender.get()
+    c_m = country_menu.get()
 
     #verification of information
     while len(n_id) != 10 :
@@ -89,7 +90,7 @@ def main_def():
         return
 
     #adding data to the database
-    cursor.execute("INSERT INTO users (first_name, last_name, national_id, email, mobile_number, gender) VALUES (?, ?, ?, ?, ?, ?)", (fname, lname, n_id, e_m, m_n, gn))
+    cursor.execute("INSERT INTO users (first_name, last_name, national_id, email, mobile_number, gender, country) VALUES (?, ?, ?, ?, ?, ?, ?)", (fname, lname, n_id, e_m, m_n, gn, c_m))
     connection.commit()
 
     #clearing inputs
