@@ -65,7 +65,7 @@ gender2.grid(row=7,column=2,pady=10)
 #sonnecting to the database & creating tables and database settings
 connection = sqlite3.connect('users.db')
 cursor = connection.cursor()
-cursor.execute("CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT,first_name TEXT,last_name TEXT,national_id INTEGER,email TEXT,mobile_number INTEGER,gender INTEGER,country TEXT)")
+cursor.execute("CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT,first_name TEXT,last_name TEXT,national_id TEXT,email TEXT,mobile_number TEXT,gender INTEGER,country TEXT)")
 connection.commit()
 
 #main func
@@ -82,12 +82,16 @@ def main_def():
     country_menu.set("")
 
     #verification of information
-    while len(n_id) != 10 :
+    if len(n_id) != 10 :
         messagebox.showerror("Formatting error","The national ID must not be less than 10 digits. Please try again.")
         return
     
-    while fname[0].isupper() != True or lname[0].isupper() != True:
+    if fname[0].isupper() != True or lname[0].isupper() != True:
         messagebox.showerror("Formatting error","The first letters of the first and last name must be capitalized. Please try again.")
+        return
+
+    if e_m == "" or m_n == "" or c_m == "":
+        messagebox.showerror("Formatting error","None of the fields should be left empty. Please fill in all the fields.")
         return
 
     #adding data to the database
