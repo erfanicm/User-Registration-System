@@ -27,6 +27,11 @@ Label(app,text="National ID :",font=("Arial",15)).pack(pady=10)
 national_id = Entry(app,font=("Arial",15))
 national_id.pack(pady=10)
 
+#email
+Label(app,text="Email :",font=("Arial",15)).pack(pady=10)
+email = Entry(app,font=("Arial",15))
+email.pack(pady=10)
+
 #mobile number
 Label(app,text="Mobile Number :",font=("Arial",15)).pack(pady=10)
 mobile_number = Entry(app,font=("Arial",15))
@@ -51,6 +56,7 @@ def get_data():
     fname = first_name.get()
     lname = last_name.get()
     n_id = national_id.get()
+    e_m = email.get()
     m_n = mobile_number.get()
     gn = gender.get()
     
@@ -62,10 +68,12 @@ def get_data():
         messagebox.showerror("Formatting error","The first letters of the first and last name must be capitalized. Please try again.")
         return
 
-    
+    cursor.execute("INSERT INTO users (first_name, last_name, national_id, email, mobile_number, gender) VALUES (?, ?, ?, ?, ?, ?)", (fname, lname, n_id, e_m, m_n, gn))
+    connection.commit()
+
 
 #Butoon
-Button(app,text="Submot",font=("Arial",15),command=get_data).pack(pady=10)
+Button(app,text="Sumbit",font=("Arial",15),command=get_data).pack(pady=10)
 
 if __name__ == "__main__":
     app.mainloop()
