@@ -9,6 +9,9 @@ app.geometry("800x900")
 app.resizable(width=False,height=False)
 app.title("Registration Form")
 
+#Variable for inputs
+entrys = []
+
 #Labels and Inputs
 Label(app,text="Please fill out the form below with your information:",font=("Arial",20)).pack(pady=10)
 
@@ -16,26 +19,31 @@ Label(app,text="Please fill out the form below with your information:",font=("Ar
 Label(app,text="First Name :",font=("Arial",15)).pack(pady=10)
 first_name = Entry(app,font=("Arial",15))
 first_name.pack(pady=10)
+entrys.append(first_name)
 
 #last name
 Label(app,text="Last Name :",font=("Arial",15)).pack(pady=10)
 last_name = Entry(app,font=("Arial",15))
 last_name.pack(pady=10)
+entrys.append(last_name)
 
 #national id
 Label(app,text="National ID :",font=("Arial",15)).pack(pady=10)
 national_id = Entry(app,font=("Arial",15))
 national_id.pack(pady=10)
+entrys.append(national_id)
 
 #email
 Label(app,text="Email :",font=("Arial",15)).pack(pady=10)
 email = Entry(app,font=("Arial",15))
 email.pack(pady=10)
+entrys.append(email)
 
 #mobile number
 Label(app,text="Mobile Number :",font=("Arial",15)).pack(pady=10)
 mobile_number = Entry(app,font=("Arial",15))
 mobile_number.pack(pady=10)
+entrys.append(mobile_number)
 
 #gender
 Label(app,text="Gender :",font=("Arial",15)).pack(pady=10)
@@ -51,7 +59,7 @@ cursor = connection.cursor()
 cursor.execute("CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT,first_name TEXT,last_name TEXT,national_id INTEGER,email TEXT,mobile_number INTEGER,gender INTEGER)")
 connection.commit()
 
-#get data func
+#main func
 def get_data():
     fname = first_name.get()
     lname = last_name.get()
@@ -70,6 +78,9 @@ def get_data():
 
     cursor.execute("INSERT INTO users (first_name, last_name, national_id, email, mobile_number, gender) VALUES (?, ?, ?, ?, ?, ?)", (fname, lname, n_id, e_m, m_n, gn))
     connection.commit()
+
+    for x in entrys:
+        x.delete(0,END)
 
     messagebox.showinfo("Success","Your information has been successfully registered.")
 
