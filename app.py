@@ -1,6 +1,7 @@
 #Import Modules
 from tkinter import *
 from tkinter import messagebox
+import sqlite3
 
 #App Window Configs
 app = Tk()
@@ -39,6 +40,12 @@ gender2 = Radiobutton(app,text="Female",variable=gender,value=2,font=("Arial",15
 gender1.pack(pady=10)
 gender2.pack(pady=10)
 
+#Connecting to the database & Creating Tables and Database Settings
+connection = sqlite3.connect('users.db')
+cursor = connection.cursor()
+cursor.execute("CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT,first_name TEXT,last_name TEXT,national_id INTEGER,email TEXT,mobile_number INTEGER,gender INTEGER)")
+connection.commit()
+
 #get data func
 def get_data():
     fname = first_name.get()
@@ -55,11 +62,7 @@ def get_data():
         messagebox.showerror("Formatting error","The first letters of the first and last name must be capitalized. Please try again.")
         return
 
-    print(fname)
-    print(lname)
-    print(n_id)
-    print(m_n)
-    print(gn)
+    
 
 #Butoon
 Button(app,text="Submot",font=("Arial",15),command=get_data).pack(pady=10)
