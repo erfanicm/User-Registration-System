@@ -5,16 +5,16 @@ from tkinter import ttk
 import sqlite3
 import country_lists
 
-#App Window Configs
+#app window configs
 app = Tk()
 app.geometry("800x900")
 app.resizable(width=False,height=False)
 app.title("Registration Form")
 
-#Variable for inputs
+#variable for inputs
 entrys = []
 
-#Labels and Inputs
+#labels and inputs
 Label(app,text="Please fill out the form below with your information:",font=("Arial",20)).grid(row=0,column=0,columnspan=3,pady=10)
 
 #first name
@@ -33,7 +33,7 @@ entrys.append(last_name)
 country_lists = country_lists.country_lists
 #country
 Label(app,text="Country :",font=("Arial",15)).grid(row=3,column=0,pady=10)
-country_menu = ttk.Combobox(app,values=country_lists,state="readonly")
+country_menu = ttk.Combobox(app,values=country_lists,state="readonly",font=15)
 country_menu.grid(row=3,column=1,pady=10)
 
 #national id
@@ -62,7 +62,7 @@ gender2 = Radiobutton(app,text="Female",variable=gender,value=2,font=("Arial",15
 gender1.grid(row=7,column=1,pady=10)
 gender2.grid(row=7,column=2,pady=10)
 
-#Connecting to the database & Creating Tables and Database Settings
+#sonnecting to the database & creating tables and database settings
 connection = sqlite3.connect('users.db')
 cursor = connection.cursor()
 cursor.execute("CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT,first_name TEXT,last_name TEXT,national_id INTEGER,email TEXT,mobile_number INTEGER,gender INTEGER,country TEXT)")
@@ -102,8 +102,29 @@ def main_def():
     messagebox.showinfo("Success","Your information has been successfully registered.")
 
 
-#Butoon
+#sumbit butoon
 Button(app,text="Sumbit",font=("Arial",15),command=main_def).grid(row=8,column=0,columnspan=3,pady=10)
+
+
+#searching in database
+Label(app,text="Serch in Database :",font=("Arial",20)).grid(row=9,column=0,pady=20)
+
+#search by
+Label(app,text="Search By :",font=("Arial",15)).grid(row=10,column=0,pady=10)
+filds = ["National ID"]
+fild = ttk.Combobox(app,values=filds,state="readonly",font=15)
+fild.grid(row=10,column=1,pady=10)
+
+#search value
+Label(app,text="Value :",font=("Arial",15)).grid(row=11,column=0,pady=15)
+search_value = Entry(app,font=("Arial",15))
+search_value.grid(row=11,column=1)
+
+if fild.get() == "National ID":
+    cursor.execute("SELECT * FROM users WHERE national_id = ?",(search_value,))
+    result = cursor.fetchone()
+    print(result)
+
 
 
 if __name__ == "__main__":
