@@ -71,6 +71,8 @@ def get_data():
     cursor.execute("INSERT INTO users (first_name, last_name, national_id, email, mobile_number, gender) VALUES (?, ?, ?, ?, ?, ?)", (fname, lname, n_id, e_m, m_n, gn))
     connection.commit()
 
+    messagebox.showinfo("Success","Your information has been successfully registered.")
+
 
 #Butoon
 Button(app,text="Sumbit",font=("Arial",15),command=get_data).pack(pady=10)
