@@ -30,7 +30,7 @@ This application is a simple user registration and management system built with 
 
 ## Screenshot of the Application Interface
 
-<img src="https://raw.githubusercontent.com/erfanicm/User-Registration-System/main/screenshots/screenshot.png" width="500">
+<img src="https://raw.githubusercontent.com/erfanicm/User-Registration-System/main/Screenshots/Screenshot.png" width="500">
 
 ## Installation
 
