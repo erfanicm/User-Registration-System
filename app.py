@@ -81,6 +81,30 @@ def main_def():
     c_m = country_menu.get()
     country_menu.set("")
 
+    #uniqueness validation
+    #national id
+    cursor.execute("SELECT * FROM users WHERE national_id = ?",(n_id,))
+    result = cursor.fetchone()
+
+    if n_id == result:
+        messagebox.showerror("Registration Failed","This National ID number is already registered.")
+        return
+
+    #email
+    cursor.execute("SELECT * FROM users WHERE email = ?",(e_m,))
+    result2 = cursor.fetchone()
+
+    if result2 == e_m:
+        messagebox.showerror("Registration Failed","This Email is already registered.")
+        return
+
+    cursor.execute("SELECT * FROM users WHERE mobile_number = ?",(m_n,))
+    result3 = cursor.fetchone()
+
+    if m_n == result3:
+        messagebox.showerror("Registration Failed","This Mobile number is already registered.")
+        return
+
     #verification of information
     if len(n_id) != 10 :
         messagebox.showerror("Formatting error","The national ID must not be less than 10 digits. Please try again.")
