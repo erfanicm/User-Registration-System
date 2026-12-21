@@ -19,6 +19,7 @@ This application is a simple user registration and management system built with 
 - Display the registered user's personal information.
 - Show success and error messages using message boxes.
 - Automatically clear input fields after successful registration.
+- Uniqueness Validation: Prevent duplicate registrations by checking whether the National ID, email address, or mobile phone number already exists in the database.
 
 ## Built With
 
