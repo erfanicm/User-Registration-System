@@ -85,25 +85,26 @@ def main_def():
     #national id
     cursor.execute("SELECT * FROM users WHERE national_id = ?",(n_id,))
     result = cursor.fetchone()
-
-    if n_id == result:
-        messagebox.showerror("Registration Failed","This National ID number is already registered.")
-        return
+    if result is not None:
+        if n_id == result[3]:
+            messagebox.showerror("Registration Failed","This National ID number is already registered.")
+            return
 
     #email
     cursor.execute("SELECT * FROM users WHERE email = ?",(e_m,))
     result2 = cursor.fetchone()
-
-    if result2 == e_m:
-        messagebox.showerror("Registration Failed","This Email is already registered.")
-        return
-
+    if result2 is not None:
+        if result2[4] == e_m:
+            messagebox.showerror("Registration Failed","This Email is already registered.")
+            return
+    
+    #mobile number
     cursor.execute("SELECT * FROM users WHERE mobile_number = ?",(m_n,))
     result3 = cursor.fetchone()
-
-    if m_n == result3:
-        messagebox.showerror("Registration Failed","This Mobile number is already registered.")
-        return
+    if result3 is not None:
+        if m_n == result3[5]:
+            messagebox.showerror("Registration Failed","This Mobile number is already registered.")
+            return
 
     #verification of information
     if len(n_id) != 10 :
